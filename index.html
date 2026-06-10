@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legendary Lineup Builder - Zobrman League Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- SVG Icon Definitions for Inline Reusability -->
+    <svg style="display: none;">
+        <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"></path>
+            <path d="M12 2a6 6 0 0 1 6 6c0 3.32-2.6 6-5.87 6h-.26A6 6 0 0 1 6 8a6 6 0 0 1 6-6Z"></path>
+        </symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </symbol>
+        <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </symbol>
+        <symbol id="icon-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </symbol>
+        <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </symbol>
+        <symbol id="icon-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+        </symbol>
+        <symbol id="icon-football" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M6 12a6 6 0 0 1 12 0"></path>
+            <path d="M12 6a6 6 0 0 1 0 12"></path>
+            <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path>
+        </symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+        </symbol>
+    </svg>
+
+    <div class="app-wrapper">
+        <!-- HEADER & NAVIGATION -->
+        <header class="main-header">
+            <div class="brand">
+                <span class="badge">ZOBRMAN EDITION</span>
+                <h1>Legendary Lineup Builder</h1>
+            </div>
+            <nav class="phase-tracker">
+                <button id="nav-setup" class="nav-tab active" disabled>
+                    <svg class="nav-icon"><use href="#icon-settings"></use></svg>
+                    <span>1. Setup</span>
+                </button>
+                <button id="nav-draft" class="nav-tab" disabled>
+                    <svg class="nav-icon"><use href="#icon-users"></use></svg>
+                    <span>2. Draft</span>
+                </button>
+                <button id="nav-tactics" class="nav-tab" disabled>
+                    <svg class="nav-icon"><use href="#icon-clipboard"></use></svg>
+                    <span>3. Tactics</span>
+                </button>
+                <button id="nav-matchday" class="nav-tab" disabled>
+                    <svg class="nav-icon"><use href="#icon-play"></use></svg>
+                    <span>4. Matchday</span>
+                </button>
+                <button id="nav-stats" class="nav-tab" disabled>
+                    <svg class="nav-icon"><use href="#icon-trophy"></use></svg>
+                    <span>5. Stats Hub</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- MAIN VIEWPORT -->
+        <main class="main-content">
+
+            <!-- SCREEN 1: TOURNAMENT CONFIGURATION -->
+            <section id="view-setup" class="view-panel active">
+                <div class="panel-header">
+                    <h2>League Settings</h2>
+                    <p class="panel-subtitle">Configure your tournament parameters and register managers</p>
+                </div>
+                
+                <div class="setup-grid">
+                    <!-- Config Settings -->
+                    <div class="glass-card config-form">
+                        <h3>General Settings</h3>
+                        
+                        <div class="form-group">
+                            <label for="setup-managers-count">Number of Managers</label>
+                            <select id="setup-managers-count" class="form-control">
+                                <option value="4" selected>4 Managers</option>
+                                <option value="5">5 Managers</option>
+                                <option value="6">6 Managers</option>
+                                <option value="7">7 Managers</option>
+                                <option value="8">8 Managers</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="slider-header">
+                                <label for="setup-chaos-slider">Simulation Chaos Level</label>
+                                <span id="chaos-val" class="slider-val">Normal (25%)</span>
+                            </div>
+                            <input type="range" id="setup-chaos-slider" min="0" max="100" value="25" class="slider">
+                            <div class="slider-labels">
+                                <span>Normal Mode</span>
+                                <span>No-Mercy Mode</span>
+                            </div>
+                            <p class="help-text text-muted">
+                                <strong>Normal:</strong> Realistic scores, rare injuries.<br>
+                                <strong>No-Mercy:</strong> Explosive scorelines, straight reds, and horrific multi-week injuries!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Managers Registration -->
+                    <div class="glass-card managers-list-card">
+                        <h3>Register Managers</h3>
+                        <div id="managers-inputs-container" class="inputs-grid">
+                            <!-- Dynamic inputs loaded by JS -->
+                        </div>
+                        <button id="btn-start-draft" class="btn btn-primary btn-block">
+                            Initialize Snake Draft
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: TURN-BASED SNAKE DRAFT -->
+            <section id="view-draft" class="view-panel">
+                <div class="draft-dashboard">
+                    <!-- Turn Information -->
+                    <div class="glass-card draft-header-card">
+                        <div class="draft-meta">
+                            <div>
+                                <span class="draft-label">ROUND</span>
+                                <span id="draft-round-num" class="draft-val">1 / 16</span>
+                            </div>
+                            <div>
+                                <span class="draft-label">PICK</span>
+                                <span id="draft-pick-num" class="draft-val">1</span>
+                            </div>
+                            <div>
+                                <span class="draft-label">ORDER STYLE</span>
+                                <span id="draft-order-direction" class="draft-val badge-accent">SNAKE</span>
+                            </div>
+                        </div>
+
+                        <div class="current-turn-announcer">
+                            <div class="turn-avatar">
+                                <svg class="avatar-svg"><use href="#icon-users"></use></svg>
+                            </div>
+                            <div class="turn-text">
+                                <p class="turn-desc">Currently Drafting</p>
+                                <h3 id="current-manager-name">Manager Name</h3>
+                                <p id="manager-draft-needs" class="needs-text">Needs: GK (2), DEF (6), MID (5), ATT (3)</p>
+                            </div>
+                        </div>
+
+                        <div class="draft-timer-container">
+                            <div class="timer-circle-wrap">
+                                <svg class="timer-svg" viewBox="0 0 100 100">
+                                    <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle id="timer-progress" class="timer-progress" cx="50" cy="50" r="45"></circle>
+                                </svg>
+                                <span id="timer-text" class="timer-seconds">60</span>
+                            </div>
+                            <p class="timer-sub">Seconds Remaining</p>
+                        </div>
+                    </div>
+
+                    <!-- Draft Search and Selection Main Area -->
+                    <div class="draft-main-grid">
+                        
+                        <!-- Filter & Search Board -->
+                        <div class="glass-card player-pool-card">
+                            <div class="pool-header">
+                                <h3>Legendary Player Pool</h3>
+                                <div class="pool-filters">
+                                    <input type="text" id="draft-search" placeholder="Search player, club, era..." class="form-control">
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-filter active" data-pos="ALL">ALL</button>
+                                        <button class="btn btn-sm btn-filter" data-pos="GK">GK</button>
+                                        <button class="btn btn-sm btn-filter" data-pos="DEF">DEF</button>
+                                        <button class="btn btn-sm btn-filter" data-pos="MID">MID</button>
+                                        <button class="btn btn-sm btn-filter" data-pos="ATT">ATT</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pool-table-wrapper">
+                                <table class="pool-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Player</th>
+                                            <th>Era / Club</th>
+                                            <th>Pos</th>
+                                            <th>Rating</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="player-pool-body">
+                                        <!-- Dynamic player rows loaded by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Current Manager Roster Breakdown -->
+                        <div class="glass-card current-roster-card">
+                            <h3>Roster Slots</h3>
+                            <div class="roster-slots-grid" id="draft-roster-slots">
+                                <!-- Dynamic slots loaded by JS -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Snake Draft Order Feed -->
+                    <div class="glass-card draft-feed-card">
+                        <h3>Draft Board & Queue</h3>
+                        <div class="draft-order-feed" id="draft-queue-container">
+                            <!-- Dynamic managers list order -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 3: SECURE TACTICS SUBMISSION (PASS-AND-PLAY) -->
+            <section id="view-tactics" class="view-panel">
+                <div class="tactics-wrapper">
+                    <!-- Secure Gate Screen -->
+                    <div id="tactics-gate" class="glass-card tactics-gate-card">
+                        <div class="lock-graphic">
+                            <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <h2>Secure Tactics Submission</h2>
+                        <p class="gate-desc">Pass the controls to the designated manager. Tactical lineups must be hidden from other managers.</p>
+                        
+                        <div class="gate-manager-indicator">
+                            <span class="label">Up Next</span>
+                            <h3 id="tactics-gate-manager-name">Manager Name</h3>
+                        </div>
+
+                        <button id="btn-reveal-tactics" class="btn btn-primary btn-lg">
+                            Reveal Tactics Panel
+                        </button>
+                    </div>
+
+                    <!-- Active Tactics Submission Panel (hidden by default) -->
+                    <div id="tactics-panel" class="tactics-grid hidden">
+                        <!-- Left: Squad Grid -->
+                        <div class="glass-card tactics-squad-card">
+                            <div class="squad-header">
+                                <h3 id="tactics-manager-title">Manager's Roster</h3>
+                                <p class="text-muted">Review your drafted players</p>
+                            </div>
+                            
+                            <div class="squad-display-container">
+                                <h4>Starting XI</h4>
+                                <div class="squad-display-grid starters" id="tactics-starters-grid">
+                                    <!-- Dynamic starters cards -->
+                                </div>
+
+                                <h4 class="margin-top-md">Substitutes</h4>
+                                <div class="squad-display-grid substitutes" id="tactics-subs-grid">
+                                    <!-- Dynamic subs cards -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Tactical Configurations Form -->
+                        <div class="glass-card tactics-form-card">
+                            <h3>Tactical Configurations</h3>
+                            <form id="tactics-form">
+                                <div class="form-group">
+                                    <label for="tactics-formation">Core Formation</label>
+                                    <select id="tactics-formation" class="form-control">
+                                        <option value="4-3-3">4-3-3</option>
+                                        <option value="4-4-2">4-4-2</option>
+                                        <option value="3-5-2">3-5-2</option>
+                                        <option value="4-2-3-1">4-2-3-1</option>
+                                        <option value="4-1-2-3">4-1-2-3</option>
+                                    </select>
+                                    <span id="formation-warning" class="help-text text-danger hidden">Your roster positions do not support this formation!</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="tactics-style">Playing Style</label>
+                                    <select id="tactics-style" class="form-control">
+                                        <option value="Tiki-Taka">Tiki-Taka (Counters Park the Bus, Vulnerable to Counter-Attack)</option>
+                                        <option value="Gegenpressing">Gegenpressing (Counters Tiki-Taka, Stamina Drain, Vulnerable to Counter)</option>
+                                        <option value="Counter-Attack">Counter-Attack (Counters Gegenpressing, Vulnerable to Park the Bus)</option>
+                                        <option value="Park the Bus">Park the Bus (Counters Counter-Attack, Vulnerable to Tiki-Taka)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="tactics-captain">Designated Captain (C)</label>
+                                    <select id="tactics-captain" class="form-control">
+                                        <!-- Loaded by JS -->
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="tactics-penalty">Penalty Taker</label>
+                                    <select id="tactics-penalty" class="form-control">
+                                        <!-- Loaded by JS -->
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="tactics-freekick">Free-Kick Taker</label>
+                                    <select id="tactics-freekick" class="form-control">
+                                        <!-- Loaded by JS -->
+                                    </select>
+                                </div>
+
+                                <button type="button" id="btn-lock-tactics" class="btn btn-success btn-block margin-top-lg">
+                                    Lock In & Hide Tactics
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 4: COMPREHENSIVE MATCH ENGINE & SIMULATION -->
+            <section id="view-matchday" class="view-panel">
+                <div class="matchday-layout">
+                    <!-- Left: Matchweek Fixtures and Controls -->
+                    <div class="glass-card matchday-controls-card">
+                        <div class="matchday-header">
+                            <div>
+                                <span class="badge">SEASON SCHEDULE</span>
+                                <h2 id="matchweek-title">Matchweek 1 / 6</h2>
+                            </div>
+                            <div class="matchday-actions">
+                                <button id="btn-auto-solve" class="btn btn-secondary btn-sm">Simulate Rest of Matchweek</button>
+                            </div>
+                        </div>
+
+                        <div id="fixtures-list" class="fixtures-grid">
+                            <!-- Dynamic list of match cards for current matchweek -->
+                        </div>
+
+                        <button id="btn-next-week" class="btn btn-primary btn-block margin-top-md hidden">
+                            Advance to Next Matchweek
+                        </button>
+                    </div>
+
+                    <!-- Right: Live Simulation Commentaries and Squad Management -->
+                    <div class="matchday-live-grid">
+                        
+                        <!-- Live Simulation Commentary Screen -->
+                        <div class="glass-card live-commentary-card hidden" id="live-simulation-screen">
+                            <!-- In-Game Tactical Timeout Panel -->
+                            <div id="live-tactics-panel" class="live-tactics-overlay hidden">
+                                <div class="live-tactics-content">
+                                    <div class="live-tactics-header">
+                                        <h3 id="live-tactics-title">Tactical Timeout</h3>
+                                        <p id="live-tactics-reason" class="text-muted"></p>
+                                    </div>
+                                    
+                                    <div class="live-tactics-teams">
+                                        <!-- Home Team Column -->
+                                        <div class="live-tactics-team-col" id="live-tactics-home-col">
+                                            <h4 id="live-tactics-home-title" class="team-title">Home Team</h4>
+                                            <div class="form-group margin-top-sm">
+                                                <label>Playing Style</label>
+                                                <select id="live-tactics-home-style" class="form-control">
+                                                    <option value="Tiki-Taka">Tiki-Taka</option>
+                                                    <option value="Gegenpressing">Gegenpressing</option>
+                                                    <option value="Counter-Attack">Counter-Attack</option>
+                                                    <option value="Park the Bus">Park the Bus</option>
+                                                </select>
+                                            </div>
+                                            <div class="subs-count-label">Subs Remaining: <span id="live-tactics-home-subs-left">3</span>/3</div>
+                                            <div class="inmatch-squad-title">Roster (Click active, then same-pos sub to swap)</div>
+                                            <div class="inmatch-squad-list" id="live-tactics-home-squad">
+                                                <!-- Dynamic in-match list -->
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Away Team Column -->
+                                        <div class="live-tactics-team-col" id="live-tactics-away-col">
+                                            <h4 id="live-tactics-away-title" class="team-title">Away Team</h4>
+                                            <div class="form-group margin-top-sm">
+                                                <label>Playing Style</label>
+                                                <select id="live-tactics-away-style" class="form-control">
+                                                    <option value="Tiki-Taka">Tiki-Taka</option>
+                                                    <option value="Gegenpressing">Gegenpressing</option>
+                                                    <option value="Counter-Attack">Counter-Attack</option>
+                                                    <option value="Park the Bus">Park the Bus</option>
+                                                </select>
+                                            </div>
+                                            <div class="subs-count-label">Subs Remaining: <span id="live-tactics-away-subs-left">3</span>/3</div>
+                                            <div class="inmatch-squad-title">Roster (Click active, then same-pos sub to swap)</div>
+                                            <div class="inmatch-squad-list" id="live-tactics-away-squad">
+                                                <!-- Dynamic in-match list -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button id="btn-resume-match" class="btn btn-success btn-block margin-top-lg">
+                                        Resume Match
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="live-match-header">
+                                <div class="match-team-header home">
+                                    <h4 id="live-home-name">Home Team</h4>
+                                    <span class="tactics-sub-badge" id="live-home-tactics">Tiki-Taka (4-3-3)</span>
+                                </div>
+                                <div class="live-score-badge">
+                                    <span id="live-home-score">0</span>
+                                    <span class="score-divider">:</span>
+                                    <span id="live-away-score">0</span>
+                                </div>
+                                <div class="match-team-header away">
+                                    <h4 id="live-away-name">Away Team</h4>
+                                    <span class="tactics-sub-badge" id="live-away-tactics">Counter-Attack (4-4-2)</span>
+                                </div>
+                            </div>
+
+                            <div class="match-timer-bar-wrap">
+                                <div class="match-timer-progress" id="live-match-progress" style="width: 0%;"></div>
+                                <span id="live-match-minute" class="match-minute-label">0'</span>
+                            </div>
+
+                            <div class="live-commentary-feed" id="live-commentary-feed">
+                                <!-- Commentaries scrolling up -->
+                            </div>
+
+                            <div class="live-actions">
+                                <button id="btn-skip-match" class="btn btn-secondary btn-sm">Skip to Full Time</button>
+                            </div>
+                        </div>
+
+                        <!-- Squad Manager: Bench swaps for injuries & suspensions -->
+                        <div class="glass-card squad-manager-card">
+                            <div class="squad-manager-header">
+                                <h3>Squad Integrity Tracker</h3>
+                                <p class="text-muted">Select a manager to review, and click two players of the same position to swap.</p>
+                            </div>
+                            <div class="squad-manager-select-wrap">
+                                <label for="squad-manager-selector">Select Manager:</label>
+                                <select id="squad-manager-selector" class="form-control inline-select">
+                                    <!-- Options loaded dynamically -->
+                                </select>
+                            </div>
+                            
+                            <!-- Roster layout for Swapping -->
+                            <div class="squad-swap-container">
+                                <h4>Active Starting XI</h4>
+                                <div class="squad-swap-list starters" id="swap-starters-list">
+                                    <!-- Load starting players -->
+                                </div>
+
+                                <h4 class="margin-top-md">Bench & Substitutes</h4>
+                                <div class="squad-swap-list substitutes" id="swap-subs-list">
+                                    <!-- Load bench players -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 5: TOURNAMENT STATISTICAL HUB & STANDINGS -->
+            <section id="view-stats" class="view-panel">
+                <div class="stats-hub-layout">
+                    <!-- Standings Table -->
+                    <div class="glass-card standings-card">
+                        <div class="panel-header">
+                            <h2>League Standings</h2>
+                            <p class="panel-subtitle">Official Round-Robin Standings</p>
+                        </div>
+                        
+                        <div class="table-wrapper">
+                            <table class="standings-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pos</th>
+                                        <th>Manager</th>
+                                        <th class="text-center">Pld</th>
+                                        <th class="text-center">W</th>
+                                        <th class="text-center">D</th>
+                                        <th class="text-center">L</th>
+                                        <th class="text-center">GF</th>
+                                        <th class="text-center">GA</th>
+                                        <th class="text-center">GD</th>
+                                        <th class="text-center">Pts</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="standings-body">
+                                    <!-- Standings loaded by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Individual Leaderboards -->
+                    <div class="leaderboards-grid">
+                        
+                        <!-- Golden Boot -->
+                        <div class="glass-card award-card golden-boot-card">
+                            <div class="award-header">
+                                <div class="award-trophy gold">
+                                    <svg class="trophy-svg"><use href="#icon-trophy"></use></svg>
+                                </div>
+                                <div>
+                                    <h3>Golden Boot</h3>
+                                    <p class="award-sub">Top League Goalscorers</p>
+                                </div>
+                            </div>
+                            <ol class="leaderboard-list" id="leaderboard-goals">
+                                <!-- List loaded dynamically -->
+                            </ol>
+                        </div>
+
+                        <!-- Playmaker Award -->
+                        <div class="glass-card award-card playmaker-card">
+                            <div class="award-header">
+                                <div class="award-trophy silver">
+                                    <svg class="trophy-svg"><use href="#icon-trophy"></use></svg>
+                                </div>
+                                <div>
+                                    <h3>Playmaker Award</h3>
+                                    <p class="award-sub">Most League Assists</p>
+                                </div>
+                            </div>
+                            <ol class="leaderboard-list" id="leaderboard-assists">
+                                <!-- List loaded dynamically -->
+                            </ol>
+                        </div>
+
+                        <!-- League MVP -->
+                        <div class="glass-card award-card mvp-card">
+                            <div class="award-header">
+                                <div class="award-trophy gold-star">
+                                    <svg class="trophy-svg"><use href="#icon-zap"></use></svg>
+                                </div>
+                                <div>
+                                    <h3>League MVP</h3>
+                                    <p class="award-sub">Most Man of the Match Awards</p>
+                                </div>
+                            </div>
+                            <ol class="leaderboard-list" id="leaderboard-mvp">
+                                <!-- List loaded dynamically -->
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>&copy; 2026 Zobrman Football League. All rights reserved. Created for Elite Managers.</p>
+            <div class="footer-meta">
+                <span>Central Monolithic GameState Active</span>
+                <span class="active-connection">Client Reactivity Verified</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Pre-Match Squad Resolver Modal -->
+    <div id="prematch-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header-layout">
+                <h3>Pre-Match Squad Checklist</h3>
+                <button id="btn-close-prematch" class="btn btn-secondary btn-sm">Close</button>
+            </div>
+            <div class="modal-body" id="prematch-modal-body">
+                <!-- Dynamic alerts and auto-sub actions -->
+            </div>
+            <div class="modal-footer margin-top-md">
+                <button id="btn-confirm-start-match" class="btn btn-success btn-block" disabled>Confirm & Start Match</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Element -->
+    <div id="notification-toast" class="toast hidden">Draft Pick Alert!</div>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
